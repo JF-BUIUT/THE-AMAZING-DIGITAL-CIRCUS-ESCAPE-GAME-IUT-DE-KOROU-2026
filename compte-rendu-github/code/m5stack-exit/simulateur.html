@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur Porte EXIT</title>
+<!--
+  Simulateur du M5Stack « Porte EXIT » : même logique, mêmes durées que m5stack-exit.ino.
+  Sert à régler la difficulté et à voir le jeu sans matériel. Clavier : A, S, D = boutons A, B, C.
+  Fichier autonome, aucune connexion nécessaire.
+-->
+<style>
+:root{--bg:#1b0b2e;--ink:#fff4d6;--yel:#ffd23f;--panel:#2a1346;--line:#4b2a73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding:24px 16px}
+h1{flex-basis:100%;margin:0;text-align:center;font-size:20px;color:var(--yel)}
+.m5{background:#d9d3c7;border-radius:18px;padding:18px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+canvas{display:block;width:640px;max-width:calc(100vw - 70px);aspect-ratio:320/240;background:#000;image-rendering:pixelated;border:6px solid #222;border-radius:6px}
+.btns{display:flex;justify-content:space-around;margin-top:12px}
+.btns button{width:30%;padding:14px 0;border:0;border-radius:10px;background:#f4f1ea;color:#222;font:bold 16px system-ui;cursor:pointer;box-shadow:0 3px 0 #a9a398}
+.btns button:active{transform:translateY(3px);box-shadow:none}
+.side{width:360px;max-width:100%;display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{margin:0 0 8px;font-size:14px;color:var(--yel);letter-spacing:.04em;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row button{background:#3b1d5f;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+.row button:hover{background:#4b2a73}
+#log{height:190px;overflow:auto;font:12px/1.5 Consolas,monospace;background:#12071f;border-radius:6px;padding:8px;white-space:pre-wrap}
+#log b{color:#7cffa0} #log i{color:#8da2ff;font-style:normal}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+dt{color:#c9b8e6} dd{margin:0;font-family:Consolas,monospace}
+label{display:flex;align-items:center;gap:6px;font-size:13px}
+</style>
+</head>
+<body>
+<h1>Simulateur — Porte EXIT (M5Stack)</h1>
+
+<div class="m5">
+  <canvas id="scr" width="320" height="240"></canvas>
+  <div class="btns"><button id="bA">A</button><button id="bB">B</button><button id="bC">C</button></div>
+</div>
+
+<div class="side">
+  <div class="card">
+    <h2>Messages MQTT reçus (comme le vrai)</h2>
+    <div class="row">
+      <button data-cmd="start">start</button>
+      <button data-scan="masque_ok">rfid : masque_ok</button>
+      <button data-cmd="gagner">gagner</button>
+      <button data-cmd="reset">reset</button>
+      <button data-cmd="facile">facile</button>
+      <button data-cmd="normal">normal</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>État</h2>
+    <dl>
+      <dt>Étape</dt><dd id="sState">—</dd>
+      <dt>Réussites</dt><dd id="sHits">—</dd>
+      <dt>Vitesse / repère</dt><dd id="sWin">—</dd>
+      <dt>Erreurs cumulées</dt><dd id="sFails">—</dd>
+      <dt>Mode</dt><dd id="sMode">normal</dd>
+    </dl>
+    <label style="margin-top:8px"><input type="checkbox" id="snd" checked> Son</label>
+  </div>
+  <div class="card">
+    <h2>Messages MQTT publiés</h2>
+    <div id="log"></div>
+  </div>
+  <div class="card" style="font-size:13px">Clavier : <b>A</b>, <b>S</b>, <b>D</b> = boutons A, B, C. Lancez une partie avec « start ». Appuyez sur le bouton <b>au moment où la porte passe dans son repère</b>. Le jeu est volontairement exigeant : la porte accélère et change d'avis.</div>
+</div>
+
+<script>
+'use strict';
+/* ---------- Réglages : identiques au firmware ---------- */
+const NEEDED=3, SPEED=[170,250,350], TOL=[26,18,12], TURN_MIN=[0,1200,500], TURN_MAX=[0,2200,1100], X_MIN=32, X_MAX=288,
+      CELEBRATE_MS=750, PENALTY_MS=700, BOOT_MS=1700, INTRO_MS=4200, WIN_REVEAL_MS=6200, SLOT_X=[53,160,267];
+const C={bg:'#1b0b2e',floor:'#46206b',ink:'#1a1030',yel:'#ffd23f',dyel:'#786428',red:'#e3262f',dred:'#3b0010',grn:'#3dff6e',dgrn:'#0b2a12',cream:'#fff4d6',pink:'#ff6b8b',purp:'#7b2cbf',brown:'#aa6028',browd:'#643614',orange:'#ff8c42',white:'#fff',black:'#000'};
+
+const cv=document.getElementById('scr'), g=cv.getContext('2d');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a));
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function circ(x,y,r,c,fill=true){g.beginPath();g.arc(x,y,r,0,7);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=1;g.stroke()}}
+function rrect(x,y,w,h,r,c,fill=true){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=1;g.stroke()}}
+function text(s,x,y,size,c,align='center'){g.font=`bold ${size}px "Courier New",monospace`;g.fillStyle=c;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+const F2=13,F4=20;
+
+/* ---------- Son ---------- */
+let actx=null, nq=[], nextNoteAt=0;
+function tone(f,d){ if(!snd.checked||!f) return; actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(),gn=actx.createGain(); o.type='square'; o.frequency.value=f; gn.gain.value=.05; o.connect(gn).connect(actx.destination); o.start(); o.stop(actx.currentTime+d/1000);}
+const q=(f,d)=>nq.push({f,d}), clr=()=>{nq=[]};
+function updateSound(now){ if(!nq.length||now<nextNoteAt) return; const n=nq.shift(); tone(n.f,n.d); nextNoteAt=now+n.d+12; }
+const sfx={
+  hit(){clr();q(660,70);q(880,70);q(1320,140)}, miss(){clr();q(220,120);q(160,220)},
+  fanfare(){clr();q(523,100);q(659,100);q(784,100);q(1047,300)}, start(){clr();q(392,90);q(523,90);q(659,160)},
+  laugh(){q(520,90);q(420,90);q(520,90);q(420,90);q(0,140)}
+};
+
+/* ---------- Journal MQTT ---------- */
+const logEl=document.getElementById('log');
+function pub(topic,val,retain=false){ logEl.innerHTML+=`<i>${new Date().toLocaleTimeString()}</i> <b>cirque/${topic}</b> = ${val}${retain?' (retenu)':''}\n`; logEl.scrollTop=1e9; }
+const publishState=()=>pub('m5/etat',stateName(),true), publishEvent=e=>pub('m5/evenement',e);
+
+/* ---------- État du jeu ---------- */
+const ST={OFF:0,BOOT:1,INTRO:2,PLAY:3,WIN:4};
+let st=ST.OFF, stT=0, hits=0, fails=0, doorX=X_MIN, doorDir=1, doorVisible=false;
+let nextTurnAt=0, lastUpdate=0, pendingSpawnAt=0, lockUntil=0, flashUntil=0, fbUntil=0, lastProgress=0, burstUntil=0, burstX=160;
+let flashCol='', fbCol='', fbText='', easy=false, laughs=0, nextLaugh=0, conf=[];
+const stateName=()=>st===ST.OFF?'attente':st===ST.WIN?'victoire':'jeu';
+const level=()=>Math.min(hits,2);
+const tolerance=()=>TOL[level()]*(1+0.12*Math.min(fails,6))*(easy?1.3:1);
+const decoyX=()=>X_MIN+X_MAX-doorX, hasDecoy=()=>doorVisible&&hits>=2;
+function setState(s){st=s;stT=performance.now()}
+function feedback(t,c,ms=800){fbText=t;fbCol=c;fbUntil=performance.now()+ms}
+function flash(c,ms=260){flashCol=c;flashUntil=performance.now()+ms}
+function scheduleTurn(now){const l=level(); nextTurnAt=TURN_MAX[l]?now+rnd(TURN_MIN[l],TURN_MAX[l]):0}
+
+function enterOff(){ st=ST.OFF; stT=performance.now(); hits=fails=0; doorVisible=false; clr(); publishState(); }
+function startGame(from){ if(st!==ST.OFF) return; hits=fails=0; doorVisible=false; setState(ST.BOOT); sfx.start(); publishState(); publishEvent('start_'+from); }
+function spawnDoor(){ const now=performance.now(); doorDir=Math.random()<.5?1:-1; doorX=doorDir>0?X_MIN:X_MAX; doorVisible=true; lastUpdate=now; scheduleTurn(now); }
+function enterPlay(){ setState(ST.PLAY); hits=fails=0; lastProgress=performance.now(); fbUntil=flashUntil=burstUntil=0; pendingSpawnAt=lockUntil=performance.now()+500; doorVisible=false; }
+function startWin(){ setState(ST.WIN); doorVisible=false; conf=Array.from({length:30},()=>({x:rnd(0,320),y:rnd(-120,0),vx:rnd(-30,30),vy:rnd(60,140),c:`hsl(${rnd(0,360)} 90% 60%)`}));
+  laughs=0; nextLaugh=performance.now()+WIN_REVEAL_MS+400; sfx.fanfare(); pub('m5/etat','victoire',true); pub('portail/cmd','victoire'); pub('m5/evenement','victoire'); }
+function onHit(slot){ hits++; lastProgress=performance.now(); publishEvent('hit_'+hits); burstX=SLOT_X[slot]; burstUntil=performance.now()+CELEBRATE_MS;
+  doorVisible=false; flash(C.grn); sfx.hit(); if(hits>=NEEDED){startWin();return}
+  feedback(hits===1?'1/3  BIEN JOUE !':'2/3  ELLE ACCELERE !',C.grn,CELEBRATE_MS); pendingSpawnAt=lockUntil=performance.now()+CELEBRATE_MS; }
+function onMiss(slot,decoy,tooEarly){ if(hits>0)hits--; fails++; publishEvent(decoy?'faux':(tooEarly?'rate_tot':'rate_tard')); flash(C.red,360); sfx.miss();
+  feedback(decoy?"C'EST UN FAUX !":(tooEarly?'TROP TOT !':'TROP TARD !'),C.red,PENALTY_MS); lockUntil=performance.now()+PENALTY_MS; if(doorVisible)scheduleTurn(performance.now()); }
+function onPress(slot){ const now=performance.now(); if(st!==ST.PLAY||!doorVisible||now<lockUntil) return;
+  const tol=tolerance(), d=doorX-SLOT_X[slot]; if(Math.abs(d)<=tol){onHit(slot);return}
+  const decoy=hasDecoy()&&Math.abs(decoyX()-SLOT_X[slot])<=tol; onMiss(slot,decoy,doorDir*d<0); }
+function updatePlay(now){
+  if(!doorVisible){ if(now>=pendingSpawnAt) spawnDoor(); return; }
+  let dt=(now-lastUpdate)/1000; if(dt>.05)dt=.05; lastUpdate=now;
+  doorX+=doorDir*SPEED[level()]*dt;
+  if(doorX>=X_MAX){doorX=X_MAX;doorDir=-1} else if(doorX<=X_MIN){doorX=X_MIN;doorDir=1}
+  if(nextTurnAt&&now>=nextTurnAt){doorDir=-doorDir;scheduleTurn(now)}
+}
+
+/* ---------- Dessin ---------- */
+function drawDoor(cx,baseY,decoy,leafW=64,open=false){
+  const w=64,h=96, wood=decoy?C.purp:C.brown, woodD=decoy?'#46146e':C.browd;
+  rect(cx-w/2-4,baseY-h-4,w+8,h+4,woodD);
+  if(open) rect(cx-w/2,baseY-h,w,h,C.cream);
+  rect(cx-w/2,baseY-h,leafW,h,wood);
+  if(leafW>20){ const hw=leafW/2-8; rect(cx-w/2+6,baseY-h+8,hw,34,woodD); rect(cx-w/2+6,baseY-h+52,hw,34,woodD);
+    rect(cx-w/2+leafW/2+2,baseY-h+8,hw,34,woodD); rect(cx-w/2+leafW/2+2,baseY-h+52,hw,34,woodD); circ(cx-w/2+leafW-10,baseY-h/2,4,C.yel); }
+  const bg=decoy?C.dred:C.dgrn, fg=decoy?C.orange:C.grn;
+  rrect(cx-30,baseY-h-28,60,22,3,bg); rrect(cx-30,baseY-h-28,60,22,3,fg,false); text(decoy?'EXLT':'EXIT',cx,baseY-h-17,F2,fg);
+}
+function drawPads(hl){ for(let i=0;i<3;i++){ rrect(SLOT_X[i]-30,218,60,22,6,i===hl?C.yel:C.ink); text('ABC'[i],SLOT_X[i],229,F4,i===hl?C.ink:C.yel); } }
+function drawBrackets(tol){ const t=Math.floor(tol); for(let i=0;i<3;i++){ const x0=SLOT_X[i]-t, x1=SLOT_X[i]+t;
+  rect(x0,188,2*t+1,4,C.yel); rect(x0,70,1,118,C.dyel); rect(x1,70,1,118,C.dyel); rect(x0,70,6,1,C.yel); rect(x1-5,70,6,1,C.yel); } }
+function drawStage(now){
+  rect(0,0,320,240,C.bg);
+  for(let i=0;i<8;i++) rect(i*40,0,40,34,i&1?'#786e5a':'#821820');
+  rect(0,34,320,3,C.ink); rect(0,186,320,30,C.floor);
+  for(let i=0;i<3;i++){const x=130+i*30; if(i<hits)circ(x,17,10,C.yel); else{circ(x,17,10,C.ink);circ(x,17,10,C.yel,false)}}
+  drawBrackets(tolerance()); drawPads(-1);
+  if(doorVisible){ if(hasDecoy()) drawDoor(Math.floor(decoyX()),186,true); drawDoor(Math.floor(doorX),186,false); }
+  if(now<burstUntil){ const p=1-(burstUntil-now)/CELEBRATE_MS; for(let i=0;i<10;i++){const a=i*0.628, r=10+Math.floor(p*46); rect(burstX+Math.floor(Math.cos(a)*r),150+Math.floor(Math.sin(a)*r),4,4,i&1?C.yel:C.white);} }
+  if(now<fbUntil) text(fbText,160,49,F4,fbCol); else if(now-lastProgress>25000&&(Math.floor(now/800)&1)) text('APPUIE QUAND ELLE PASSE !',160,49,F2,C.cream);
+  if(now<flashUntil){ g.strokeStyle=flashCol; g.lineWidth=8; g.strokeRect(0,0,320,240); }
+}
+function drawBoot(now){ const t=now-stT; rect(0,0,320,240,C.black);
+  const L=['CONNEXION A CAINE.EXE...','PORTE EXIT ........ DETECTEE','STATUT ............ ELLE FUIT','PREPARATION DU PIEGE...'];
+  L.forEach((s,i)=>{const t0=i*380; if(t<t0) return; const n=Math.floor((t-t0)/18); text(s.slice(0,n),10,38+i*28,F2,i===2?C.red:'#78ff96','left');});
+  for(let i=0;i<6;i++) rect(rnd(0,320),rnd(0,240),rnd(20,120),2,Math.random()<.5?C.pink:'#08d9d6'); }
+function drawIntro(now){ const t=now-stT; rect(0,0,320,240,C.bg);
+  text('ATTRAPE LA PORTE !',160,15,F4,C.yel); text('Appuie sur le bouton quand elle',160,38,F2,C.cream); text('passe dans le repere, juste au-dessus !',160,54,F2,C.cream);
+  rect(0,186,320,30,C.floor); drawBrackets(TOL[0]);
+  const span=X_MAX-X_MIN, ph=(t/1000*170)%(2*span), x=X_MIN+(ph<span?ph:2*span-ph); drawDoor(Math.floor(x),186,false);
+  let hl=-1; for(let i=0;i<3;i++) if(Math.abs(x-SLOT_X[i])<=TOL[0]) hl=i; drawPads(hl);
+  text('3 reussites - ne te trompe pas !',160,204,F2,C.pink); }
+function drawTroll(t){ const open=Math.sin(t/110)*.5+.5, gap=6+Math.floor(open*38), cy=128, upBot=cy-Math.floor(gap/2), loTop=cy+Math.floor(gap/2);
+  rect(0,0,320,240,C.dred);
+  for(let i=0;i<2;i++){const ex=i?205:115; circ(ex,44,19,C.white); circ(ex,44,19,C.black,false);
+    const px=ex+Math.floor(Math.sin(t/200+i)*6), py=44+Math.floor(Math.cos(t/230)*4); circ(px,py,8,i?'#2ec27e':'#2b59c3'); circ(px,py,3,C.black);}
+  rect(46,upBot-22,228,(loTop+22)-(upBot-22),'#140008');
+  for(let i=0;i<7;i++){ rrect(52+i*32,upBot-22,30,22,4,C.white); rrect(52+i*32,loTop,30,22,4,C.white); }
+  rrect(36,upBot-44,248,24,10,C.pink); rrect(36,loTop+20,248,24,10,C.pink);
+  text('HA HA HA HA !',160+rnd(-3,4),198+rnd(-2,3),F4,C.yel);
+  text(Math.floor(t/2500)&1?'RDV DEMAIN POUR UNE AVENTURE !':"CE N'ETAIT QU'UNE AVENTURE !",160,224,F2,C.cream); }
+function drawWin(now){ const t=now-stT;
+  if(t>=WIN_REVEAL_MS){ const r=t-WIN_REVEAL_MS; if(r<120){rect(0,0,320,240,C.black);return}
+    if(now>=nextLaugh&&laughs<6){sfx.laugh();laughs++;nextLaugh=now+1000} drawTroll(r); return; }
+  if(t<1200){ rect(0,0,320,240,C.bg); rect(0,186,320,30,C.floor); drawDoor(160,186+Math.floor(Math.sin(t/90)*3),false); text('BRAVO !',160,26,F4*1.6,C.yel); }
+  else if(t<2400){ const p=(t-1200)/1200; rect(0,0,320,240,`rgb(255,${Math.floor(120+124*p)},${Math.floor(60+154*p)})`); rect(0,186,320,30,C.floor);
+    drawDoor(160,186,false,64-Math.floor(p*56),true); text("ELLE S'OUVRE...",160,26,F4,C.ink); }
+  else { let p=(t-1200)/4200; if(p>.99)p=.99; rect(0,0,320,240,C.cream); text('RETOUR AU MONDE REEL',160,70,F4,C.ink);
+    text('Deverrouillage de la simulation...',160,104,F2,C.ink); g.strokeStyle=C.ink; g.lineWidth=1; g.strokeRect(30.5,130.5,260,28);
+    const w=Math.floor(p*252); for(let x=0;x<w;x+=14) rect(34+x,134,x+12<=w?12:w-x,20,'#000080'); text(Math.floor(p*100)+' %',160,180,F4,C.ink); }
+  for(const c of conf){ if(t<2400) rect(Math.floor(c.x),Math.floor(c.y),5,8,c.c); c.x+=c.vx*.04; c.y+=c.vy*.04; if(c.y>240){c.y=-10;c.x=rnd(0,320)} }
+}
+
+/* ---------- Boucle ---------- */
+let lastFrame=0;
+function loop(now){
+  updateSound(now);
+  if(st===ST.BOOT&&now-stT>BOOT_MS) setState(ST.INTRO);
+  else if(st===ST.INTRO&&now-stT>INTRO_MS) enterPlay();
+  else if(st===ST.PLAY) updatePlay(now);
+  if(now-lastFrame>=40){ lastFrame=now;
+    if(st===ST.OFF) rect(0,0,320,240,C.black);
+    else if(st===ST.BOOT) drawBoot(now); else if(st===ST.INTRO) drawIntro(now); else if(st===ST.PLAY) drawStage(now); else drawWin(now);
+    document.getElementById('sState').textContent=stateName()+' ('+['OFF','BOOT','INTRO','PLAY','WIN'][st]+')';
+    document.getElementById('sHits').textContent=hits+' / '+NEEDED;
+    document.getElementById('sWin').textContent=st===ST.PLAY?SPEED[level()]+' px/s · ±'+Math.round(tolerance())+' px':'—';
+    document.getElementById('sFails').textContent=fails; document.getElementById('sMode').textContent=easy?'facile':'normal';
+  }
+}
+
+/* ---------- Entrées ---------- */
+function command(m){ if(m==='start')startGame('mqtt'); else if(m==='reset')enterOff();
+  else if(m==='gagner'){ if(st===ST.OFF)startGame('mj'); if([ST.BOOT,ST.INTRO,ST.PLAY].includes(st))startWin(); } else if(m==='facile')easy=true; else if(m==='normal')easy=false; }
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>command(b.dataset.cmd));
+document.querySelectorAll('[data-scan]').forEach(b=>b.onclick=()=>{ if(b.dataset.scan==='masque_ok')startGame('rfid'); });
+function press(i){ if(st===ST.INTRO) enterPlay(); else if(st===ST.PLAY) onPress(i); }
+['bA','bB','bC'].forEach((id,i)=>document.getElementById(id).addEventListener('pointerdown',()=>press(i)));
+addEventListener('keydown',e=>{ if(e.repeat) return; const k=e.key.toLowerCase(); const i={a:0,s:1,d:2}[k]; if(i!==undefined) press(i); });
+const snd=document.getElementById('snd');
+window.sim={command,press,get s(){return{st,hits,fails,doorX,doorDir,doorVisible,tol:tolerance(),level:level(),decoyX:decoyX(),lockUntil}},ST,SLOT_X,SPEED};
+enterOff(); setInterval(()=>loop(performance.now()),16);   // setInterval : continue de tourner même si l'onglet est masqué
+</script>
+</body>
+</html>

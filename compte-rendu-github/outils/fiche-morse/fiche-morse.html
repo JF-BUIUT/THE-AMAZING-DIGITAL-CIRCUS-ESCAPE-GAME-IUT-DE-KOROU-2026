@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche morse — L'Incroyable Cirque Numérique</title>
+<style>
+@page{size:A4;margin:0}
+:root{--red:#d6202a;--yellow:#ffc52e;--ink:#1b1230;--grey:#6b6580;--line:#d9d4e6;--soft:#f6f3fb;--blue:#2b59c3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#4a4a55}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font:10pt/1.35 "Segoe UI",Calibri,Arial,sans-serif;color:var(--ink)}
+.toolbar{position:fixed;right:14px;top:14px;z-index:9;font:14px Tahoma,Arial,sans-serif}
+.toolbar button{font:inherit;padding:8px 14px;border:2px solid #000;background:#ffc52e;border-radius:6px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.page{position:relative;width:210mm;height:297mm;margin:12px auto;overflow:hidden;background:#fff;padding:8mm 10mm 7mm;display:flex;flex-direction:column;gap:3mm;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+@media print{html,body{background:none}.toolbar{display:none}.page{margin:0;box-shadow:none}}
+header{display:flex;align-items:center;gap:4mm;border-bottom:.8mm solid var(--blue);padding-bottom:2mm}
+header .ico{font-size:24pt;line-height:1}
+header h1{font:700 17pt/1.05 "Arial Black",Impact,sans-serif;letter-spacing:.01em}
+header h1 span{color:var(--blue)}
+header small{display:block;font:600 9pt "Segoe UI",Arial,sans-serif;color:var(--grey);margin-top:.8mm}
+h2{font:700 10.4pt "Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1.6mm;display:flex;align-items:center;gap:2mm}
+h2::before{content:"";width:2.8mm;height:2.8mm;background:var(--red);border:.4mm solid var(--ink);border-radius:50%}
+.card{border:.35mm solid var(--line);border-radius:2.4mm;padding:2.2mm 3.4mm;background:var(--soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm}
+.d,.t{display:inline-block;height:2.5mm;background:var(--ink);vertical-align:middle}
+.d{width:2.5mm;border-radius:50%}
+.t{width:5mm;border-radius:1.25mm}
+.sig{display:inline-flex;align-items:center;gap:1.2mm}
+.legend{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:2.4mm}
+.legend>div{background:#fff;border:.3mm solid var(--line);border-radius:2mm;padding:1.4mm 2.2mm;font-size:8.8pt}
+.legend b{display:block;font-size:9.2pt;margin-bottom:.6mm}
+.pause{display:flex;align-items:center;gap:2mm;margin-top:.4mm;font-size:8.4pt}
+.pause i{display:inline-block;height:2.6mm;background:repeating-linear-gradient(90deg,#c8c2da 0 1.2mm,#fff 1.2mm 2.4mm);border:.2mm solid #c8c2da}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.k{background:#fff;border:.35mm solid var(--line);border-radius:2mm;padding:2.4mm 1mm;text-align:center}
+.k b{display:block;font:700 22pt/1 "Arial Black",Arial,sans-serif;color:var(--blue);margin-bottom:1.8mm}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4mm}
+.letters .k{padding:.7mm .6mm;display:flex;align-items:center;gap:1.4mm;text-align:left}
+.letters .k b{font-size:10.4pt;margin:0;min-width:4.2mm;text-align:center}
+.letters .d{width:1.8mm;height:1.8mm}.letters .t{width:3.8mm;height:1.8mm}
+.letters .sig{gap:.7mm}
+.sym{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;margin-top:2mm}
+.sym .k{display:flex;align-items:center;justify-content:center;gap:2.4mm;padding:2mm 1mm}
+.sym .k b{font-size:14pt;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}
+.steps div{background:#fff;border:.3mm solid var(--line);border-radius:2mm;padding:1.4mm 2.2mm;font-size:8.6pt;line-height:1.3}
+.steps em{display:grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:700 8.4pt Arial,sans-serif;font-style:normal;margin-bottom:.8mm}
+.grid{display:grid;grid-template-columns:25mm repeat(8,1fr);gap:1.4mm;align-items:center}
+.grid .lab{font:700 8pt/1.15 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--grey)}
+.grid .lab small{display:block;font:600 7.4pt "Segoe UI",Arial,sans-serif;text-transform:none;letter-spacing:0}
+.cell{display:grid;grid-template-rows:12mm 11mm;gap:.8mm}
+.grid{row-gap:3mm}
+.cell i{border:.3mm solid #b9b2cf;border-radius:1.4mm;background:#fff}
+.cell i+i{border-width:.5mm;border-color:var(--ink)}
+.tip{font-size:9pt;color:var(--grey)}
+.last{display:flex;align-items:center;gap:4mm;border:.35mm dashed #b9b2cf;border-radius:2.4mm;padding:2mm 3.4mm}
+.last .tag{flex:none;font:700 8pt Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.flip{transform:rotate(180deg);font-size:9pt;color:var(--grey);flex:1}
+footer{margin-top:auto;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--grey);border-top:.3mm solid var(--line);padding-top:1.6mm}
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="print()">🖨 Imprimer / Enregistrer en PDF (A4, sans marges)</button></div>
+
+<div class="page">
+  <header>
+    <div class="ico">📡</div>
+    <div><h1>FICHE <span>MORSE</span></h1><small>Le code des signaux courts et longs · aide-mémoire pour décoder à l'oreille</small></div>
+  </header>
+
+  <div class="card">
+    <h2>Comment lire un message</h2>
+    <div class="legend">
+      <div><b>Signal court = point</b><span class="sig"><i class="d"></i></span> &nbsp;se dit « di ». Une unité de temps.</div>
+      <div><b>Signal long = tiret</b><span class="sig"><i class="t"></i></span> &nbsp;se dit « daa ». Trois fois plus long.</div>
+      <div><b>Les pauses comptent</b>
+        <div class="pause"><i style="width:3mm"></i> même chiffre</div>
+        <div class="pause"><i style="width:8mm"></i> chiffre suivant</div>
+        <div class="pause"><i style="width:18mm"></i> nouveau groupe</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Les chiffres <span style="font:600 8.4pt 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--grey)">· toujours 5 signaux</span></h2>
+    <div class="digits" id="digits"></div>
+    <div class="sym" id="sym"></div>
+  </div>
+
+  <div class="card">
+    <h2>La méthode</h2>
+    <div class="steps">
+      <div><em>1</em><b>Écoutez et notez</b><br>Un point (•) ou un tiret (▬) par signal. Chaque morceau est répété une fois.</div>
+      <div><em>2</em><b>Découpez</b><br>Tracez un trait à chaque pause moyenne : un groupe = un chiffre.</div>
+      <div><em>3</em><b>Cherchez</b><br>Retrouvez chaque groupe dans le tableau ci-dessus.</div>
+      <div><em>4</em><b>Recopiez</b><br>Écrivez-le dans la grille. Le message arrive en 3 morceaux : gardez la fiche.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ma grille</h2>
+    <div class="grid" id="grid"></div>
+    <p class="tip" style="margin-top:1.4mm">Case du haut : les signaux entendus. Case du bas : le chiffre trouvé. Une très longue pause sépare deux nombres. Pour réécouter un morceau, rappelez son numéro.</p>
+  </div>
+
+  <div class="last">
+    <span class="tag">Dernier<br>recours</span>
+    <div class="flip">Des nombres avec un point, comme 12.345678 ? Ça ressemble à des coordonnées. Une appli de cartes sait les lire.</div>
+  </div>
+
+  <footer><span>L'Incroyable Cirque Numérique · 3 décembre 2026</span><span>Fiche morse</span></footer>
+</div>
+
+<script>
+const M = {
+  0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.',
+  '.': '.-.-.-', '-': '-....-', ',': '--..--'
+};
+const sig = s => '<span class="sig">' + [...s].map(c => c === '.' ? '<i class="d"></i>' : '<i class="t"></i>').join('') + '</span>';
+const key = (c, s) => '<div class="k"><b>' + c + '</b>' + sig(s) + '</div>';
+document.getElementById('digits').innerHTML = '0123456789'.split('').sort((a, b) => (a === '0') - (b === '0')).map(c => key(c, M[c])).join('');
+document.getElementById('sym').innerHTML = [['.', 'point'], ['-', 'tiret'], [',', 'virgule']].map(([c, n]) =>
+  '<div class="k"><b>' + (c === '.' ? '.' : c === '-' ? '−' : ',') + '</b>' + sig(M[c]) + '<span style="font-size:8pt;color:var(--grey)">' + n + '</span></div>').join('');
+const labels = [['Morceau 1', 'reçu du 606'], ['Morceau 2', 'reçu du 707'], ['Morceau 3', 'reçu du 808']];
+document.getElementById('grid').innerHTML = labels.map(([l, s]) => '<span class="lab">' + l + '<small>' + s + '</small></span>' + '<div class="cell"><i></i><i></i></div>'.repeat(8)).join('');
+</script>
+</body>
+</html>
