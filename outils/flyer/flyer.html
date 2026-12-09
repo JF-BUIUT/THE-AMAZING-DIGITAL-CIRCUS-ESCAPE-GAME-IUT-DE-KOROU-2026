@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer — L'Incroyable Cirque Numérique</title>
+<style>
+@page{size:A4;margin:0}
+:root{
+  --red:#e3262f;--cream:#fff4d6;--yellow:#ffd23f;--orange:#ff8c42;--cyan:#3ad6ff;--purple:#7b2cbf;--pink:#ff5fa2;--green:#2ec27e;--lime:#39ff14;--ink:#1a1030;--night:#1b0b2e;
+  --impact:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;
+  --comic:"Comic Sans MS","Comic Sans","Chalkboard SE","Comic Neue",cursive;
+  --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#3a3a44}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:var(--comic)}
+.toolbar{position:fixed;right:14px;top:14px;z-index:9;font:14px Tahoma,Arial,sans-serif}
+.toolbar button{font:inherit;padding:8px 14px;border:2px solid #000;background:#ffd23f;border-radius:6px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.page{position:relative;width:210mm;height:297mm;margin:12px auto;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse at 50% 42%,#5a2290 0%,#2b1048 55%,#14062a 100%)}
+.page::before{content:"";position:absolute;inset:0;opacity:.16;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/16mm 16mm}
+@media print{
+  html,body{background:none}
+  .toolbar{display:none}
+  .page{margin:0;box-shadow:none}
+}
+.abs{position:absolute}
+
+/* Chapiteau */
+.tent{position:absolute;left:0;top:0;width:210mm;height:62mm}
+.tent svg{display:block;width:100%;height:100%}
+
+/* Titre */
+.title{position:absolute;left:0;right:0;top:61mm;text-align:center;transform:rotate(-2.5deg);font-family:var(--impact);line-height:.9;letter-spacing:.02em}
+.title div{white-space:nowrap}
+.title span{display:inline-block;-webkit-text-stroke:1.1mm var(--ink);paint-order:stroke fill;text-shadow:1.4mm 1.4mm 0 var(--ink),2.4mm 2.4mm 0 rgba(26,16,48,.45)}
+.t1{font-size:18mm}.t2{font-size:35mm}.t3{font-size:25mm}
+.t1 span:nth-child(even){transform:translateY(-1mm) rotate(2deg)}
+.t2 span:nth-child(odd){transform:translateY(-1.5mm) rotate(-2deg)}
+.t3 span:nth-child(odd){transform:translateY(-1mm) rotate(2deg)}
+.sub{position:absolute;left:8mm;right:8mm;top:134mm;text-align:center;white-space:nowrap;font:bold 7mm/1.15 var(--comic);color:var(--cream);text-shadow:.6mm .6mm 0 var(--ink)}
+.sub em{font-style:normal;color:var(--yellow)}
+.sub small{display:block;margin-top:1.2mm;font:9mm/1 var(--impact);letter-spacing:.06em;color:#ff2e63;text-shadow:.5mm 0 #08d9d6,-.5mm 0 #ff5fa2}
+
+/* Caine + bulle */
+.caine{position:absolute;left:9mm;top:155mm;width:52mm;height:65mm;filter:drop-shadow(1.2mm 1.6mm 0 rgba(0,0,0,.45))}
+.bubble{position:absolute;left:68mm;top:156mm;width:128mm;padding:4.5mm 6mm 4mm 8mm;background:#fff;color:var(--ink);border:1mm solid var(--ink);border-radius:7mm;box-shadow:1.6mm 1.6mm 0 var(--ink);font:5.1mm/1.3 var(--comic);transform:rotate(1.2deg)}
+.bubble::before{content:"";position:absolute;left:-7.5mm;top:18mm;border:4.5mm solid transparent;border-right:8mm solid var(--ink);border-left:0}
+.bubble::after{content:"";position:absolute;left:-5.4mm;top:19.3mm;border:3.2mm solid transparent;border-right:6mm solid #fff;border-left:0}
+.bubble b{color:var(--red)}
+.bubble .sig{display:block;margin-top:1.5mm;text-align:right;font-size:4.4mm;color:var(--purple)}
+
+/* Autocollant 404 */
+.sticker{position:absolute;right:9mm;top:64mm;width:31mm;height:31mm;border-radius:50%;background:var(--red);border:1mm solid var(--ink);box-shadow:1.4mm 1.4mm 0 var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(12deg);color:#fff;font-family:var(--impact);line-height:.95}
+.sticker b{display:block;font-size:13mm;letter-spacing:.03em;text-shadow:.5mm 0 #08d9d6,-.5mm 0 #000}
+.sticker span{display:block;font-size:3.5mm;letter-spacing:.06em}
+
+/* Billet */
+.ticket{position:absolute;left:16mm;right:16mm;top:225mm;height:36mm;display:flex;color:var(--ink);transform:rotate(-1deg);filter:drop-shadow(1.4mm 1.6mm 0 rgba(0,0,0,.5));
+  -webkit-mask:radial-gradient(circle 5mm at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5mm at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 5mm at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5mm at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.ticket .main{flex:1;background:linear-gradient(90deg,#ffd23f,#ffe58a);padding:3.4mm 6mm 3mm 11mm;display:flex;flex-direction:column;justify-content:center}
+.ticket .jour{font:8.2mm/1 var(--impact);letter-spacing:.05em;color:var(--red);white-space:nowrap}
+.ticket .heure{font:21mm/.95 var(--impact);letter-spacing:.03em;color:var(--ink)}
+.ticket .stub{width:44mm;background:var(--red);border-left:.8mm dashed var(--ink);color:#fff;display:grid;place-items:center;text-align:center;padding:2mm 8mm 2mm 3mm;font:3.9mm/1.2 var(--impact);letter-spacing:.06em}
+.ticket .stub b{display:block;font-size:9.5mm;line-height:1;margin-bottom:1.5mm;color:var(--yellow)}
+
+/* Infos */
+.infos{position:absolute;left:12mm;right:12mm;top:266mm;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.infos div{background:rgba(255,255,255,.1);border:.6mm solid var(--yellow);border-radius:3mm;padding:2mm 1mm;text-align:center;font:3.7mm/1.15 var(--comic);color:var(--cream)}
+.infos b{display:block;font:6mm/1 var(--impact);color:var(--yellow);letter-spacing:.04em;margin-bottom:.6mm}
+
+/* Bas de page */
+.foot{position:absolute;left:0;right:0;bottom:0;height:11mm;background:var(--ink);border-top:1mm solid var(--yellow);display:flex;align-items:center;justify-content:center;gap:12mm;font:3.7mm var(--comic);color:var(--cream)}
+.foot b{color:var(--yellow)}
+.foot .fill{display:inline-block;min-width:34mm;border-bottom:.5mm dotted var(--cream);margin-left:1.5mm}
+</style>
+</head>
+<body>
+
+<div class="toolbar"><button type="button" onclick="print()">🖨 Imprimer / Enregistrer en PDF (A4, sans marges)</button></div>
+
+<div class="page">
+
+  <div class="tent">
+    <svg viewBox="0 0 210 62" preserveAspectRatio="none" aria-hidden="true">
+      <defs><filter id="ombre" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="1.6" stdDeviation="0" flood-color="#000" flood-opacity=".4"/></filter></defs>
+      <g filter="url(#ombre)">
+        <!-- bandes rouge et crème, 15 mm chacune, bord festonné en bas -->
+        <g id="bandes"></g>
+      </g>
+      <g id="ampoules"></g>
+    </svg>
+  </div>
+
+  <div class="title" id="titre">
+    <div class="t1">L'INCROYABLE</div>
+    <div class="t2">CIRQUE</div>
+    <div class="t3">NUMÉRIQUE</div>
+  </div>
+
+  <div class="sub">Vous avez <em>45 minutes</em> pour trouver la sortie.<small>(IL N'Y EN A PAS)</small></div>
+
+  <svg class="caine" viewBox="0 0 200 250" role="img" aria-label="Caine, le maître de cérémonie">
+    <defs><linearGradient id="cHat" x1="0" x2="1"><stop offset="0" stop-color="#15142a"/><stop offset=".45" stop-color="#3d3b66"/><stop offset="1" stop-color="#0f0e20"/></linearGradient></defs>
+    <path d="M50 250 L60 196 Q100 176 140 196 L150 250 Z" fill="#e3262f" stroke="#5c0a14" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M86 187 L100 240 L114 187 Q100 181 86 187Z" fill="#fff4d6" stroke="#5c0a14" stroke-width="2"/>
+    <path d="M86 187 L74 218 L95 208 Z M114 187 L126 218 L105 208 Z" fill="#ffd23f" stroke="#5c0a14" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M89 189 L100 195 L111 189 L111 203 L100 197 L89 203 Z" fill="#1a1030"/>
+    <circle cx="100" cy="216" r="3.2" fill="#ffd23f"/><circle cx="100" cy="229" r="3.2" fill="#ffd23f"/>
+    <g fill="#fff" stroke="#bdb5cc" stroke-width="1.5" id="dentsHaut"></g>
+    <path d="M48 90 Q48 60 100 60 Q152 60 152 90 Z" fill="#ff6b8b" stroke="#7a1030" stroke-width="3" stroke-linejoin="round"/>
+    <g transform="rotate(-9 100 56)">
+      <rect x="68" y="4" width="64" height="50" rx="4" fill="url(#cHat)" stroke="#000" stroke-width="3"/>
+      <rect x="68" y="38" width="64" height="10" fill="#e3262f" stroke="#000" stroke-width="2"/>
+      <rect x="48" y="51" width="104" height="9" rx="4.5" fill="#15142a" stroke="#000" stroke-width="3"/>
+    </g>
+    <g><circle cx="80" cy="116" r="12.5" fill="#fff" stroke="#1a1030" stroke-width="3"/><circle cx="82.5" cy="118" r="6.5" fill="#2b59c3"/><circle cx="82.5" cy="118" r="3.2" fill="#000"/><circle cx="80.5" cy="116" r="1.4" fill="#fff"/></g>
+    <g><circle cx="120" cy="116" r="12.5" fill="#fff" stroke="#1a1030" stroke-width="3"/><circle cx="122.5" cy="118" r="6.5" fill="#2ec27e"/><circle cx="122.5" cy="118" r="3.2" fill="#000"/><circle cx="120.5" cy="116" r="1.4" fill="#fff"/></g>
+    <g fill="#fff" stroke="#bdb5cc" stroke-width="1.5" id="dentsBas"></g>
+    <path d="M48 142 L152 142 Q152 170 100 170 Q48 170 48 142 Z" fill="#ff6b8b" stroke="#7a1030" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="bubble">
+    <b>BIENVENUE, BIENVENUE</b>, chère nouvelle recrue ! Ici, il n'y a pas de sortie... mais il existe un <b>SERVICE CLIENT</b>, dont le numéro est caché quelque part. Un téléphone, des énigmes, des pièges... et une équipe soudée. <b>Prêts ?</b>
+    <span class="sig">— Caine, votre maître de cérémonie 🎩</span>
+  </div>
+
+  <div class="sticker"><div><b>404</b><span>SORTIE<br>INTROUVABLE</span></div></div>
+
+  <div class="ticket">
+    <div class="main">
+      <div class="jour">JEUDI 3 DÉCEMBRE 2026</div>
+      <div class="heure">14H00</div>
+    </div>
+    <div class="stub"><div><b>ESCAPE<br>GAME</b>3 À 5 JOUEURS<br>45 MINUTES</div></div>
+  </div>
+
+  <div class="infos">
+    <div><b>3 À 5</b>joueurs par équipe</div>
+    <div><b>45 MIN</b>chrono en main</div>
+    <div><b>☎ DÉCROCHEZ</b>le téléphone sera votre guide</div>
+    <div><b>POUR TOUS</b>aucun prérequis technique</div>
+  </div>
+
+  <div class="foot">
+    <span>📍 <b>Salle :</b><span class="fill"></span></span>
+    <span>✍ <b>Inscription :</b><span class="fill" style="min-width:52mm"></span></span>
+  </div>
+</div>
+
+<script>
+// Titre : une couleur par lettre, comme sur le portail
+const COULEURS = ['#ffd23f', '#ff5fa2', '#3ad6ff', '#2ec27e', '#ff8c42', '#b388ff', '#e3262f'];
+let k = 0;
+document.querySelectorAll('#titre div').forEach(ligne => {
+  const texte = ligne.textContent; ligne.textContent = '';
+  for (const c of texte) { const s = document.createElement('span'); s.textContent = c; s.style.color = COULEURS[k++ % COULEURS.length]; ligne.appendChild(s); }
+});
+// Dents de Caine
+const dents = y => Array.from({ length: 7 }, (_, i) => `<rect x="${(56 + i * 12.6).toFixed(1)}" y="${y}" width="11.6" height="24" rx="4"/>`).join('');
+document.getElementById('dentsHaut').innerHTML = dents(78);
+document.getElementById('dentsBas').innerHTML = dents(128);
+// Chapiteau : bandes festonnées et guirlande d'ampoules
+const NS = 'http://www.w3.org/2000/svg', bandes = document.getElementById('bandes'), amp = document.getElementById('ampoules');
+const LARG = 15, HAUT = 46;
+for (let i = 0; i < 14; i++) {
+  const x = i * LARG, c = i % 2 ? '#fff4d6' : '#e3262f';
+  const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', 0); r.setAttribute('width', LARG + .05); r.setAttribute('height', HAUT); r.setAttribute('fill', c); bandes.appendChild(r);
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M${x} ${HAUT} A${LARG / 2} ${LARG / 2} 0 0 0 ${x + LARG} ${HAUT} Z`); p.setAttribute('fill', c); bandes.appendChild(p);
+  const b = document.createElementNS(NS, 'circle'); b.setAttribute('cx', x + LARG / 2); b.setAttribute('cy', HAUT + LARG / 2 + 1.4); b.setAttribute('r', 1.9); b.setAttribute('fill', i % 2 ? '#ff5fa2' : '#ffd23f'); b.setAttribute('stroke', '#1a1030'); b.setAttribute('stroke-width', .5); amp.appendChild(b);
+}
+const fil = document.createElementNS(NS, 'path'); fil.setAttribute('d', 'M0 6 Q105 22 210 6'); fil.setAttribute('fill', 'none'); fil.setAttribute('stroke', 'rgba(26,16,48,.35)'); fil.setAttribute('stroke-width', .8); bandes.appendChild(fil);
+for (let i = 0; i < 14; i++) { const t = (i + .5) / 14, y = 6 + 2 * 8 * t * (1 - t) * 2; const l = document.createElementNS(NS, 'circle'); l.setAttribute('cx', 210 * t); l.setAttribute('cy', y + .2); l.setAttribute('r', 1.5); l.setAttribute('fill', '#ffd23f'); l.setAttribute('stroke', '#1a1030'); l.setAttribute('stroke-width', .4); bandes.appendChild(l); }
+</script>
+</body>
+</html>
