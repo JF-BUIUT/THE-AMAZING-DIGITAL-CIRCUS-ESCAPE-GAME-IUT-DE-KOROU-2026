@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le réseau du chapiteau</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  PC « réseau » de l'escape game : écoute du réseau du chapiteau + petit atelier de décodage.
+  Page autonome (aucune librairie, aucun accès internet).
+
+  Utilisation :
+    - ouverte depuis le Pi (http://IP-DU-PI/pc-reseau.html) : le broker est supposé sur la même machine, port 9001 ;
+    - ouverte depuis un fichier : broker par défaut ws://10.122.6.193:9001 ;
+    - ?mqtt=ws://IP:9001   choisir le broker      ?prefix=cirque   préfixe des topics
+    - ?user=joueur&pass=xxx  identifiants MQTT (compte en lecture seule)
+    - ?demo                simulation sans broker (pour tester la page)
+    - ?mj                  affiche la barre de simulation du MJ (mode démo)
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Lilita+One&display=swap">
+<style>
+/* même thème que le portail : cirque numérique (chapiteau sombre, cartes arrondies, titres jaunes) */
+:root{--red:#e3262f;--cream:#fff4d6;--yellow:#ffd23f;--blue:#2b59c3;--cyan:#3ad6ff;--purple:#7b2cbf;--pink:#ff5fa2;--green:#2ec27e;--ink:#1a1030;--night:#140720;
+  --text:#f6efff;--muted:#b8a7d9;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.26);--panel:rgba(34,15,60,.78);--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);
+  --display:"Lilita One","Luckiest Guy","Arial Black",Impact,sans-serif;--body:"Fredoka","Nunito","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--text);font:16px/1.45 var(--body);display:flex;flex-direction:column;overflow:hidden;background:
+  radial-gradient(ellipse 70% 55% at 50% -12%,rgba(227,38,47,.42),transparent 62%),
+  radial-gradient(ellipse 55% 45% at 105% 105%,rgba(43,89,195,.30),transparent 60%),
+  radial-gradient(ellipse 45% 40% at -5% 100%,rgba(255,95,162,.18),transparent 60%),
+  repeating-conic-gradient(from -90deg at 50% -25%,rgba(255,244,214,.055) 0 5deg,transparent 5deg 10deg),
+  linear-gradient(#1f0b38,#12061f 70%) var(--night)}
+header{display:flex;gap:18px;align-items:center;padding:12px 18px 4px}
+header img{height:clamp(56px,9vh,84px);width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+h1{margin:0;font:clamp(24px,2.8vw,40px)/1 var(--display)}
+h1 span{display:inline-block;animation:wave 2.4s ease-in-out infinite;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink),0 5px 10px rgba(0,0,0,.4)}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){h1 span{animation:none}}
+.st{margin-left:auto;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 16px;font-weight:500}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)} .dot.ok{background:var(--green);box-shadow:0 0 10px var(--green)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:12px 18px 18px}
+@media(max-width:900px){body{overflow:auto}main{grid-template-columns:1fr;grid-auto-rows:minmax(340px,auto)}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+section>h2{margin:0;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--glass);font:400 20px/1.2 var(--display);color:var(--yellow);letter-spacing:.02em;display:flex;gap:8px;align-items:center}
+section>h2 span{margin-left:auto;display:flex;gap:8px}
+#cap{flex:1;overflow:auto;padding:10px}
+.fr{display:grid;grid-template-columns:78px 1fr 48px;gap:10px;padding:9px 12px;margin-bottom:7px;cursor:pointer;background:var(--glass);border:1px solid var(--line);border-radius:12px;font:500 15px/1.4 var(--mono);transition:background .15s,transform .1s}
+.fr:hover{background:var(--glass2);transform:translateX(3px)} .fr.sel{border-color:var(--yellow);background:rgba(255,210,63,.14)}
+.fr .t,.fr .n{color:var(--muted);font-size:13px} .fr .n{text-align:right} .fr .tp{display:none} .fr .p{color:var(--cyan);word-break:break-all}
+.empty{padding:20px;color:var(--muted);text-align:center}
+.tools{padding:14px 16px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+textarea{width:100%;background:rgba(5,2,8,.65);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:10px;font:500 15px/1.4 var(--mono);resize:vertical;min-height:76px}
+textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+textarea#out{color:#39ff14}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 15px var(--body);color:var(--ink);background:linear-gradient(180deg,#ffe27a,#ffc52e);border:0;border-radius:12px;padding:9px 16px;box-shadow:0 3px 0 #b8860b;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b8860b}
+button.sm{font-size:13px;padding:6px 12px;background:var(--glass2);color:var(--text);box-shadow:none;border:1px solid var(--line2)}
+label{color:var(--muted);font-size:14px;display:block;margin-bottom:4px}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--glass)}
+summary{cursor:pointer;color:var(--cyan);font-weight:500}
+table.asc{border-collapse:collapse;font:500 13px var(--mono);margin-top:8px;width:100%}
+table.asc td{border:1px solid var(--line);padding:2px 4px;text-align:center}
+.mot{flex:none;display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:20px;padding:11px 16px;transform:rotate(-1.2deg);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.mot .e{font-size:34px;line-height:1}
+.mot b{font:400 18px var(--display);color:var(--red);display:block}
+.mot i{font-style:normal;font-weight:700;color:var(--blue)}
+#sim{display:none;padding:8px 18px;border-top:1px solid var(--line);color:var(--yellow);gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+body.sim #sim{display:flex}
+.msg{color:var(--yellow);font-size:14px;min-height:1em}
+.piege{margin:8px 0 0;color:var(--cream);font-size:14px}
+.tuyau{flex:none;margin:0 10px 10px;padding:10px 14px;border:1px dashed var(--pink);border-radius:12px;font-size:14px;color:var(--cream)}
+.tuyau b{color:var(--pink)}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="" onerror="this.remove()">
+  <h1><span style="color:#ff5fa2">Le</span> <span style="color:#ffd23f;animation-delay:-.4s">réseau</span> <span style="color:#3ad6ff;animation-delay:-.8s">du</span> <span style="color:#2ec27e;animation-delay:-1.2s">chapiteau</span></h1>
+  <div class="st"><span id="stTxt">connexion…</span><span class="dot" id="stDot"></span></div>
+</header>
+
+<main>
+  <section>
+    <h2>📡 Messages interceptés <span><button class="sm" id="pause">⏸ Pause</button><button class="sm" id="clear">Effacer</button></span></h2>
+    <div id="cap"><div class="empty" id="empty">En attente de trafic…</div></div>
+    <p class="tuyau"><b>Tuyau de Caine&nbsp;:</b> les plus longs messages sont les plus importants. Le petit nombre à droite de chacun n'est pas là par hasard…</p>
+  </section>
+
+  <section>
+    <h2>🔍 Atelier de décodage</h2>
+    <div class="tools">
+      <div>
+        <label for="inp">Entrée (cliquez sur un message pour le copier ici)</label>
+        <textarea id="inp" spellcheck="false" placeholder="Choisissez un message…"></textarea>
+      </div>
+      <div class="row">
+        <button data-d="b64">Base64 → texte</button>
+        <button data-d="hex">Hexa → ASCII</button>
+      </div>
+      <div>
+        <label for="out">Résultat</label>
+        <textarea id="out" readonly spellcheck="false"></textarea>
+        <div class="msg" id="msg"></div>
+        <div class="row" style="margin-top:6px"><button class="sm" id="chain">↑ Utiliser le résultat comme entrée</button></div>
+      </div>
+      <div class="mot">
+        <span class="e" aria-hidden="true">🤡</span>
+        <div><b>Le petit mot de Caine</b>
+        «&nbsp;ACK&nbsp;»&nbsp;? Chez moi, ça se dit <i>«&nbsp;LE&nbsp;BOUTON&nbsp;»</i>&nbsp;!<br>
+        Ma boîte noire en a un gros, tout bleu, et elle sait compter…</div>
+      </div>
+      <details>
+        <summary>🔑 Table ASCII : la clé du mystère&nbsp;!</summary>
+        <p class="piege">Caine insiste&nbsp;: «&nbsp;Sans ce tableau, personne n'a jamais fait parler ma boîte. Additionnez bien les codes&nbsp;!&nbsp;»</p>
+        <table class="asc" id="asc"></table>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div id="sim">
+  <b>MODE DÉMO (sans broker)</b>
+  <button class="sm" data-s="1">Envoyer des messages</button>
+  <button class="sm" data-s="0">Silence</button>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.has('demo');
+const PREFIX=Q.get('prefix')||'cirque';
+const BROKER=Q.has('mqtt')?Q.get('mqtt'):(location.protocol==='http:'&&location.hostname&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?'ws://'+location.hostname+':9001':'ws://10.122.6.193:9001');
+const USER=Q.get('user')||'',PASS=Q.get('pass')||'';
+// Seuls ces topics sont écoutés : le joueur ne voit rien d'autre du jeu.
+const TOPICS=['stm32/signal','stm32/info'];
+
+/* ---------- affichage des trames ---------- */
+let paused=false,count=0,sel=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function addFrame(topic,payload){
+  if(paused)return;
+  $('empty')&&$('empty').remove();
+  const d=document.createElement('div');
+  d.className='fr'+(topic.endsWith('/info')?' info':'');
+  const t=new Date().toTimeString().slice(0,8);
+  d.innerHTML=`<span class="t">${t}</span><span class="tp">${esc(PREFIX+'/'+topic)}</span><span class="p">${esc(payload)}</span><span class="n">${payload.length} o</span>`;
+  d.onclick=()=>{ if(sel)sel.classList.remove('sel'); sel=d; d.classList.add('sel'); $('inp').value=payload; $('out').value=''; setMsg(''); };
+  const c=$('cap'); const bottom=c.scrollTop+c.clientHeight>=c.scrollHeight-30;
+  c.appendChild(d); if(++count>500){c.removeChild(c.firstChild);count--}
+  if(bottom)c.scrollTop=c.scrollHeight;
+}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Reprendre':'⏸ Pause'};
+$('clear').onclick=()=>{$('cap').innerHTML='<div class="empty" id="empty">En attente de trafic…</div>';count=0;sel=null};
+
+/* ---------- décodage ---------- */
+function setMsg(t){$('msg').textContent=t}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+  const v=$('inp').value.trim();let o='';setMsg('');
+  try{
+    switch(b.dataset.d){
+      case 'b64':{const bin=atob(v.replace(/\s+/g,''));o=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));break}
+      case 'hex':{const h=v.replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');if(h.length%2)throw 0;o=h.match(/../g).map(x=>String.fromCharCode(parseInt(x,16))).join('');break}
+      case 'bin':{o=v.split(/\s+/).filter(Boolean).map(x=>{if(!/^[01]+$/.test(x))throw 0;return String.fromCharCode(parseInt(x.slice(0,7),2))}).join('');setMsg('Les 7 premiers bits de chaque ligne sont utilisés ; le 8e est le bit de contrôle.');break}
+      case 'bin8':{o=v.split(/\s+/).filter(Boolean).map(x=>{if(!/^[01]+$/.test(x))throw 0;return String.fromCharCode(parseInt(x,2))}).join('');break}
+    }
+  }catch(e){o='';setMsg('Décodage impossible : ce n\'est pas le bon format pour cette entrée.')}
+  $('out').value=o;
+});
+$('chain').onclick=()=>{ if($('out').value){$('inp').value=$('out').value;$('out').value='';setMsg('')} };
+// table ASCII : chiffres, majuscules et signes utiles (hexa -> caractère), 6 couples par ligne
+(()=>{const L=[];for(const c of '0123456789=_ABCDEFGHIJKLMNOPQRSTUVWXYZ')L.push(`<td>${c.charCodeAt(0).toString(16).toUpperCase()}</td><td><b>${c}</b></td>`);
+  let h='';for(let i=0;i<L.length;i+=6)h+='<tr>'+L.slice(i,i+6).join('')+'</tr>';$('asc').innerHTML=h})();
+
+/* ---------- état de la connexion ---------- */
+function status(ok,t){$('stTxt').textContent=t;$('stDot').className='dot'+(ok?' ok':'')}
+
+/* ---------- mini-client MQTT 3.1.1 sur WebSocket (même principe que le portail) ---------- */
+const MQ={
+  enc:new TextEncoder(),dec:new TextDecoder(),buf:new Uint8Array(0),ws:null,ping:null,
+  str(s){const b=this.enc.encode(s);return[b.length>>8,b.length&255,...b]},
+  packet(head,body){const len=[];let n=body.length;do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;len.push(d)}while(n);return new Uint8Array([head,...len,...body])},
+  connect(){
+    let ws;
+    try{ws=new WebSocket(BROKER,['mqtt'])}catch{return status(false,'URL invalide')}
+    this.ws=ws;ws.binaryType='arraybuffer';this.buf=new Uint8Array(0);status(false,'connexion…');
+    ws.onopen=()=>{
+      const id='pcreseau-'+Math.random().toString(16).slice(2,8);
+      let flags=0x02,payload=[...this.str(id)];
+      if(USER){flags|=0x80|(PASS?0x40:0);payload.push(...this.str(USER));if(PASS)payload.push(...this.str(PASS))}
+      ws.send(this.packet(0x10,[...this.str('MQTT'),4,flags,0,30,...payload]));
+    };
+    ws.onmessage=e=>this.onData(new Uint8Array(e.data));
+    ws.onclose=()=>{clearInterval(this.ping);status(false,'réseau coupé… nouvel essai');setTimeout(()=>this.connect(),3000)};
+    ws.onerror=()=>{};
+  },
+  send(u){if(this.ws&&this.ws.readyState===1)this.ws.send(u)},
+  onData(chunk){
+    const b=new Uint8Array(this.buf.length+chunk.length);b.set(this.buf);b.set(chunk,this.buf.length);let i=0;
+    for(;;){
+      if(b.length-i<2)break;
+      let mult=1,len=0,j=i+1,byte,ok=true;
+      do{if(j>=b.length){ok=false;break}byte=b[j++];len+=(byte&127)*mult;mult*=128}while(byte&128);
+      if(!ok||j+len>b.length)break;
+      this.handle(b[i],b.subarray(j,j+len));i=j+len;
+    }
+    this.buf=b.slice(i);
+  },
+  handle(h,p){
+    const type=h>>4;
+    if(type===2){
+      if(p[1]!==0)return status(false,'accès refusé par le broker');
+      status(true,'connecté au réseau');
+      const subs=TOPICS.flatMap(t=>[...this.str(PREFIX+'/'+t),0]);
+      this.send(this.packet(0x82,[0,1,...subs]));
+      clearInterval(this.ping);this.ping=setInterval(()=>this.send(new Uint8Array([0xC0,0])),20000);
+    }else if(type===3){
+      const qos=(h>>1)&3,tl=(p[0]<<8)|p[1],topic=this.dec.decode(p.subarray(2,2+tl)).slice(PREFIX.length+1);
+      let k=2+tl,id=0;
+      if(qos>0){id=(p[k]<<8)|p[k+1];k+=2}
+      if(qos===1)this.send(new Uint8Array([0x40,2,id>>8,id&255]));
+      if(!TOPICS.includes(topic))return;     // garde-fou : on ignore tout le reste
+      addFrame(topic,this.dec.decode(p.subarray(k)));
+    }
+  }
+};
+
+/* ---------- mode démo : trames fabriquées localement ---------- */
+const hex=s=>[...s].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+const b64=s=>btoa(hex(s));
+function demo(){
+  status(true,'DÉMO (aucun broker)');
+  document.body.classList.add('sim');
+  let stage=1,tick=0;
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stage=+b.dataset.s;tick=0});
+  const noise=['PING','KEEPALIVE','BRUIT_BLANC','CIRQUE_OK','TEMP=23.4','NTP_SYNC'];
+  setInterval(()=>{
+    tick++;
+    if(stage===0||tick%3)return;
+    addFrame('stm32/signal',Math.random()<.5?b64(noise[Math.random()*noise.length|0]):b64('ACK=4'));
+  },1000);
+}
+if(Q.has('mj'))document.body.classList.add('sim');
+if(DEMO)demo();else MQ.connect();
+})();
+</script>
+</body>
+</html>

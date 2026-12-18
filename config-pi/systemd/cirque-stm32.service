@@ -1,0 +1,17 @@
+[Unit]
+Description=Pont USB <-> MQTT de la boite STM32 (escape game)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/cirque-stm32/stm32_mqtt_bridge.py --host 127.0.0.1
+# redemarre tout seul : carte debranchee puis rebranchee, Mosquitto pas encore pret, etc.
+Restart=always
+RestartSec=5
+DynamicUser=yes
+SupplementaryGroups=dialout
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
