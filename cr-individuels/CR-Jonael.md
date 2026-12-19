@@ -47,7 +47,7 @@ Bonneteau, Ragatha (spectrogramme), Jax (texte caché), panneau admin, Kinger (D
 
 ### 2.4 Les fiches imprimables (`outils/`)
 
-Fiche du maître du jeu (2 pages A4 : liste de contrôle, numéros, codes, solutions + « guide de survie » pour les joueurs), fiche morse (1 page A4, PDF), flyer.
+Fiche du maître du jeu (2 pages A4 : liste de contrôle, numéros, codes, solutions + « guide de survie » pour les joueurs).
 
 ## 3. Câblage et réseau
 
