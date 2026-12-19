@@ -104,7 +104,7 @@ Réglages du compte SIP du téléphone : voir [docs/06-installation-raspberry.md
 | 8 | **Durée** du jeu différente de l'objectif | Les parties réelles ont duré 12 à 25 min (voir [04-retours-cobayes](../docs/04-retours-cobayes.md)) | Chrono réglable (`?duree=`) ; pistes d'amélioration dans le bilan |
 
 ### 5.3 Résultats des parties
-Voir [04-retours-cobayes](../docs/04-retours-cobayes.md) : **8 équipes sur 8** ont terminé le jeu, en **17 min en moyenne** (de 11 min 48 s à 25 min).
+Voir [04-retours-cobayes](../docs/04-retours-cobayes.md) : **6 équipes sur 6** ont terminé le jeu, en **17 min en moyenne** (de 11 min 48 s à 25 min).
 
 ### 5.4 Test avec le vrai téléphone (session du 1er décembre)
 | Test | Résultat |
