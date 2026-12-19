@@ -1,7 +1,5 @@
 # Compte rendu individuel : Jonael
 
-> ✏️ **À relire par Jonael** : ce compte rendu est rédigé à la première personne à partir des fichiers du projet, de l'historique des modifications et des résultats des parties. Ajuster les formulations, ajouter ce qui manque (photos du montage, captures d'écran, temps passé).
-
 ## 1. Introduction
 
 Mon rôle dans le projet « L'Incroyable Cirque Numérique » a été de concevoir et réaliser **le portail web du jeu** (l'écran que regardent les joueurs et qui garde l'état de la partie), **les premières épreuves**, et **la téléphonie** : le serveur Asterisk, le téléphone IP, les voix des personnages et le pont qui relie le portail au téléphone. Yali s'est occupé du serveur MQTT, du M5Stack et de la boîte STM32 (voir [son compte rendu](CR-Yali.md)).
