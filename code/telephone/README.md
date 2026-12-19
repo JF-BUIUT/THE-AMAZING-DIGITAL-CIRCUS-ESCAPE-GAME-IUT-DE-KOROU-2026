@@ -2,7 +2,7 @@
 
 Les joueurs décrochent le téléphone, composent le **404** et écoutent Gangle. L'appel est aussi publié sur MQTT (`cirque/telephone/appel`), ce qui permet au reste de la salle de réagir (armer le lecteur RFID, changer l'écran du portail).
 
-> **Le téléphone** : Depaepe T28 (réf. PE028A), un poste IP SIP de bureau : 6 comptes SIP, écran 320 x 160, 16 touches programmables, switch Ethernet 10/100, PoE, configuration par page web. Ses caractéristiques sont très proches du Yealink SIP-T28P, dont il semble être une version vendue sous une autre marque (je n'ai pas pu le confirmer). Les noms de menus et les identifiants par défaut ci-dessous sont ceux d'un Yealink : si les tiens diffèrent, regarde le mode d'emploi fourni. La partie Asterisk ne dépend pas du modèle : tout téléphone SIP fonctionne.
+> **Le téléphone** : Depaepe T28 (réf. PE028A), un poste IP SIP de bureau. La partie Asterisk ne dépend pas du modèle : tout téléphone SIP fonctionne.
 
 Fichiers :
 
