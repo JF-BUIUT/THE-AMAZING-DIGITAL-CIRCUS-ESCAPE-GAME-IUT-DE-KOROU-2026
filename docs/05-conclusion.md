@@ -1,7 +1,5 @@
 # Conclusion commune
 
-> ✏️ **À COMPLÉTER par les deux auteurs** après avoir relu les comptes rendus individuels. Le texte ci-dessous est une base à reprendre avec vos mots.
-
 ## Bilan
 
 Nous avons réalisé un escape game complet, **« L'Incroyable Cirque Numérique »**, entièrement piloté par un **Raspberry Pi** qui sert de serveur de jeu. Quatre technologies (et même plus) s'y parlent par un seul protocole, **MQTT** :
