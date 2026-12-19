@@ -31,25 +31,12 @@ Sur les **6 équipes** du classement final (3 décembre) :
 **Ce que montrent les chiffres**
 
 1. **Toutes les équipes sont arrivées au bout.** Le jeu est donc jouable de bout en bout par des joueurs qui ne l'avaient jamais vu.
-2. **Le jeu est plus court que prévu.** Nous avions conçu un jeu de 45 minutes ; les équipes ont mis 14 à 25 minutes (environ 18 en moyenne), auxquelles s'ajoutent le briefing et la fin (environ 4 minutes). Par rapport aux **25 minutes** du cahier des charges, 5 équipes sur 6 sont **sous** la durée imposée.
+2. **Le temps prévu.** Nous avions conçu un jeu de 45 minutes mais nous l'avons simplifié pour passer sous 25 minutes ; les équipes ont mis 14 à 25 minutes (environ 18 en moyenne), auxquelles s'ajoutent le briefing et la fin (environ 4 minutes). Par rapport aux **25 minutes** du cahier des charges, 5 équipes sur 6 sont **sous** la durée imposée.
 3. **La plupart des équipes ont eu besoin d'indices** (4 sur 6 en ont demandé au moins un, 7 au total). À croiser avec leurs remarques.
 4. **Les équipes « techniques » ne sont pas les plus rapides.** Les deux équipes les plus lentes (rt3 et rt2) semblent être des équipes de R&T, d'après leurs noms. À vérifier : elles se sont peut-être attardées sur les énigmes informatiques (console, spectrogramme) alors que d'autres équipes ont suivi les indices à l'oreille.
-5. La partie de **rt2 dure exactement 25:00** : c'est suspect (arrêt par le chrono ? clic sur « Victoire » du MJ ?). ✏️ *À confirmer par les auteurs.*
+5. La partie de **rt2 dure exactement 25:00** : c'est suspect (arrêt par le chrono ? clic sur « Victoire » du MJ ?).
 
-## 3. Remarques des joueurs
-
-✏️ **À COMPLÉTER** (tableau à remplir à partir des échanges avec les équipes) :
-
-| Équipe | Ce qui a plu | Ce qui a bloqué | Bugs ou interventions du MJ |
-|---|---|---|---|
-| rt3 | | | |
-| rt2 | | | |
-| GCCD3 | | | |
-| GCCD6 | | | |
-| GCCD5 | | | |
-| GEII2 | | | |
-
-## 4. Incidents techniques que nous avons rencontrés
+## 3. Incidents techniques que nous avons rencontrés
 
 Ces points viennent de nos propres tests et de la mise au point du matériel (ils sont détaillés dans [le CR de Jonael](../cr-individuels/CR-Jonael.md)) :
 
@@ -62,15 +49,13 @@ Ces points viennent de nos propres tests et de la mise au point du matériel (il
 | L'appel demandait de rappeler soi-même pour taper un code | Conception initiale | Le téléphone **rappelle tout seul** dès que le code est affiché |
 | Chiffres tapés non pris en compte pendant un test | Test mal conçu (la voix ignorait les touches) ; le téléphone envoyait bien du **DTMF RFC 4733** | Vérifié en capturant le trafic réseau |
 
-## 5. Ce qu'il faut changer
+## 4. Ce qu'il faut changer
 
 ### Pour la version **JPO** (public varié, souvent débutant)
 
-- **Rallonger ou assumer la durée** : si l'objectif est 25 minutes, c'est déjà bon ; pour une visite plus longue, ajouter une quatrième épreuve (la boîte STM32) ou imposer un ordre.
 - **Rendre les indices visibles** : un bouton « Indice » bien visible pour les joueurs (et pas seulement pour le MJ), avec le coût en temps affiché.
 - **Adoucir la console** (base64, MD5, dictionnaire) pour les non-informaticiens : mettre la liste de commandes sur la feuille d'aide dès le départ.
-- **Filmer la mise en place** pour la vidéo de la JPO (voir `videos/`).
-- **Un réseau dédié** au jeu (routeur Wi-Fi à nous) plutôt que le Wi-Fi de l'école, pour être indépendant d'une panne ou d'un portail captif.
+- **Un réseau dédié** au jeu (routeur Wi-Fi à nous) plutôt que le Wi-Fi de l'IUT, pour être indépendant d'une panne ou d'un portail captif.
 
 ### Pour la version **Saint-Malo**
 
