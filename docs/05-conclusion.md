@@ -19,15 +19,11 @@ Nous avons réalisé un escape game complet, **« L'Incroyable Cirque Numérique
 - Les **contenus de cybersécurité** réellement manipulés par les joueurs (DTMF, base64, MD5 et dictionnaire, stéganographie audio, quishing).
 
 ## Ce qui est à améliorer
-- **La durée** : les parties ont duré 14 à 25 minutes, contre 45 minutes imaginées au départ. Si une durée plus longue est souhaitée (JPO), il faut ajouter de la matière ; si l'objectif est 25 minutes, nous y sommes.
 - **La fiabilité du téléphone** : l'enregistrement du téléphone auprès d'Asterisk était la principale source de pannes (corrigé par un réenregistrement toutes les 2 minutes). Ajouter une horloge fiable (RTC) au Pi.
 - **Les indices** : à rendre plus visibles.
-- **La partie encore à tester** avec de vrais joueurs : rappel de Pomni et rejeu des morceaux de morse au téléphone.
 
 ## Perspectives
 - **Version JPO** : parcours plus accessible aux non-spécialistes, vidéo de présentation.
 - **Version Saint-Malo** : nouvelles coordonnées, nouvelle salle, nouveaux codes (procédure dans [enigmes/07](../enigmes/07-porte-exit-morse-gps/README.md)).
 - Un **réseau dédié** au jeu et une **sauvegarde automatique** de la configuration.
 
-## Ce que nous retenons
-✏️ Quelques phrases communes : ce que le travail à deux a apporté, ce que nous referions autrement.
