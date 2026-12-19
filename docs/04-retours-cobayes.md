@@ -32,9 +32,7 @@ Sur les **6 équipes** du classement final (3 décembre) :
 
 1. **Toutes les équipes sont arrivées au bout.** Le jeu est donc jouable de bout en bout par des joueurs qui ne l'avaient jamais vu.
 2. **Le temps prévu.** Nous avions conçu un jeu de 45 minutes mais nous l'avons simplifié pour passer sous 25 minutes ; les équipes ont mis 14 à 25 minutes (environ 18 en moyenne), auxquelles s'ajoutent le briefing et la fin (environ 4 minutes). Par rapport aux **25 minutes** du cahier des charges, 5 équipes sur 6 sont **sous** la durée imposée.
-3. **La plupart des équipes ont eu besoin d'indices** (4 sur 6 en ont demandé au moins un, 7 au total). À croiser avec leurs remarques.
-4. **Les équipes « techniques » ne sont pas les plus rapides.** Les deux équipes les plus lentes (rt3 et rt2) semblent être des équipes de R&T, d'après leurs noms. À vérifier : elles se sont peut-être attardées sur les énigmes informatiques (console, spectrogramme) alors que d'autres équipes ont suivi les indices à l'oreille.
-5. La partie de **rt2 dure exactement 25:00** : c'est suspect (arrêt par le chrono ? clic sur « Victoire » du MJ ?).
+3. **La plupart des équipes ont eu besoin d'indices** (4 sur 6 en ont demandé au moins un, 7 au total).
 
 ## 3. Incidents techniques que nous avons rencontrés
 
