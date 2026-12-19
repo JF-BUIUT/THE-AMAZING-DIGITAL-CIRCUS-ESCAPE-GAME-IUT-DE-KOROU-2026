@@ -54,10 +54,10 @@ Fiche du maître du jeu (2 pages A4 : liste de contrôle, numéros, codes, solut
 Ma partie n'a pas de câblage électronique ; elle a une **architecture réseau**.
 
 ```text
- PC portail  ─(Wi-Fi école)─┐
- PC Audacity ─(Wi-Fi école)─┤
- M5Stack     ─(Wi-Fi école)─┼── Raspberry Pi (wlan0 : 10.122.6.193)
- Smartphone  ─(Wi-Fi école)─┘          │ eth0 : 192.168.50.1/24
+ PC portail  ─(Wi-Fi)─┐
+ PC Audacity ─(Wi-Fi)─┤
+ M5Stack     ─(Wi-Fi)─┼── Raspberry Pi (wlan0 : 10.122.6.193)
+ Smartphone  ─(Wi-Fi)─┘          │ eth0 : 192.168.50.1/24
                                        │ (DHCP intégré, câble Ethernet direct)
                                   Téléphone IP (192.168.50.136)
 ```
