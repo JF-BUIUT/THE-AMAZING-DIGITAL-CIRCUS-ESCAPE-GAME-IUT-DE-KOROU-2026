@@ -10,16 +10,12 @@ Le **temps** est celui du chrono du jeu : il démarre au clic sur « COMMENCER L
 
 | Date | Équipe | Temps | Indices | Erreurs | Score |
 |---|---|---|---|---|---|
-| 03/12 15:38 | TEST *(test des concepteurs)* | 16:59 | 0 | 1 | 16:59 |
-| 03/12 15:41 | YALI *(test des concepteurs)* | 00:19 | 0 | 0 | 00:19 |
 | 03/12 17:44 | rt3 | 21:24 | 3 | 2 | 24:24 |
 | 03/12 19:03 | rt2 | 25:00 | 1 | 0 | 26:00 |
 | 03/12 19:28 | GCCD3 | 13:42 | 0 | 3 | 13:42 |
 | 03/12 19:56 | GCCD6 | 14:00 | 1 | 0 | 15:00 |
 | 03/12 20:26 | GCCD5 | 16:24 | 0 | 2 | 16:24 |
 | 03/12 21:19 | GEII2 | 16:09 | 2 | 2 | 18:09 |
-| 04/12 14:04 | sylvio *(hors classement final)* | 11:48 | 0 | 1 | 11:48 |
-| 04/12 14:34 | Team-AC *(hors classement final)* | 17:31 | 0 | 2 | 17:31 |
 
 Les deux premières lignes (TEST, YALI) sont des essais des concepteurs, et les deux dernières (sylvio, Team-AC) ne font pas partie du classement final : ces quatre lignes sont exclues des statistiques ci-dessous.
 
