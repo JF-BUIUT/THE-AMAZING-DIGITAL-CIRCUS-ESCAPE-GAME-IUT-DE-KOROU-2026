@@ -1,4 +1,4 @@
-# L'Incroyable Cirque Numérique : compte rendu final
+# L'Incroyable Cirque Numérique (Escape Game)
 
 Escape game connecté de 3 à 4 joueurs, inspiré de *The Amazing Digital Circus*. Tout le jeu tourne sur un **Raspberry Pi** : un portail web, une téléphonie IP (Asterisk), un bus **MQTT**, un **M5Stack**, une **boîte STM32** et un **QR code** piégé en fin de partie.
 
