@@ -43,7 +43,7 @@ Mon objectif était un jeu **autonome** : les joueurs avancent seuls, guidés pa
 
 ### 2.3 Les épreuves dont je suis l'auteur
 
-Bonneteau, Ragatha (spectrogramme), Jax (texte caché), panneau admin, Kinger (DTMF), console de Zooble (base64, MD5), porte EXIT (morse → GPS), fin au QR code. Chacune est détaillée dans son dossier de [`enigmes/`](../enigmes/).
+Bonneteau, Ragatha (spectrogramme), Jax (texte caché), panneau admin, Kinger (DTMF), console de Zooble (base64, MD5), porte EXIT (GPS), fin au QR code. Chacune est détaillée dans son dossier de [`enigmes/`](../enigmes/).
 
 ### 2.4 Les fiches imprimables (`outils/`)
 
