@@ -129,5 +129,3 @@ Le déroulé complet est dans `../DEROULE.md`. Côté téléphone :
 ## État des tests
 
 Cette notice a été écrite au début du projet. **Depuis, tout a été testé sur le vrai Raspberry Pi (Asterisk 20) avec un vrai téléphone IP** : sonnerie des missions, appel « code » avec saisie au clavier (DTMF RFC 4733 vérifié par capture réseau), fin d'appel remontée au portail. Voir [le compte rendu de Jonael](../../cr-individuels/CR-Jonael.md) (partie 5). Si `pjsip show contacts` n'affiche pas le poste 100 comme `Avail`, voir [docs/06-installation-raspberry.md](../../docs/06-installation-raspberry.md) (partie 5, réenregistrement).
-
-> Remarque : cette notice parle de Zoiper et d'un téléphone Yealink / Depaepe T28 ; la version finale utilise un **téléphone IP branché en câble direct sur le Pi** (voir le document d'installation).
