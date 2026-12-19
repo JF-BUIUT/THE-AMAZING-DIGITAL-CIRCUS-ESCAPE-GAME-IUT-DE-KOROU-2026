@@ -6,7 +6,7 @@ Escape game connecté de 3 à 4 joueurs, inspiré de *The Amazing Digital Circus
 > 
 > Promo 2026/2027, Prof : Anouch Hovsepian
 
-> **Vidéo de mise en place** : voir [`videos/`](videos/README.md) (✏️ lien à ajouter).
+> **Vidéo de mise en place** : voir [`videos/`](videos/README.md).
 
 ## Lire le compte rendu
 
