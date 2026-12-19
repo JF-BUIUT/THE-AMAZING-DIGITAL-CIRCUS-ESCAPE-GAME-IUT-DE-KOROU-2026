@@ -34,8 +34,8 @@ Mosquitto peut tourner sur la même machine (c'est le plus simple) : dans ce cas
 
 ## 2. Réseau
 
-- Le Depaepe T28 se branche en **Ethernet** (pas de Wi-Fi) sur le même routeur que le reste de la salle.
-- **Alimentation : attention.** Il accepte le PoE, mais selon la fiche du revendeur le bloc secteur est **en option** et n'est pas livré avec le téléphone (contenu : téléphone, combiné, câble Ethernet, mode d'emploi). Il faut donc soit un switch ou un injecteur PoE, soit un adaptateur secteur compatible. Vérifie ce que tu as avant le jour J.
+- Le Depaepe T28 se branche en **Ethernet** sur le Pi.
+- **Alimentation : attention.** Il accepte le PoE, mais selon la fiche du revendeur le bloc secteur est **en option** et n'est pas livré avec le téléphone. Il faut donc soit un switch ou un injecteur PoE, soit un adaptateur secteur compatible.
 - Le téléphone a une seconde prise réseau (switch intégré) : inutile ici, ne rien brancher dessus.
 - Donne à la machine Asterisk une **adresse IP fixe** (réservation DHCP dans le routeur). Le téléphone doit pouvoir l'atteindre.
 
