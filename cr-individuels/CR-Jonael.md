@@ -142,5 +142,3 @@ Autres outils : navigateur Chrome/Edge (portail), Node.js (scripts de générati
 ## 9. Conclusion personnelle
 
 Ce projet m'a appris à **relier des technologies très différentes** (une page web, un serveur de téléphonie, un bus de messages et du matériel) en s'appuyant sur un seul protocole simple, MQTT. Le point le plus formateur a été le **débogage méthodique** : écouter le bus, capturer le réseau, tester sans le matériel réel, et ne corriger qu'une fois la cause trouvée (le téléphone qui « ne reçoit pas les appels » était en réalité un problème d'enregistrement, pas de son ni de réseau).
-
-✏️ *Ajouter ici une phrase personnelle : ce qui a été difficile, ce dont vous êtes le plus fier.*
