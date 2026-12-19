@@ -94,7 +94,7 @@ Réglages du compte SIP du téléphone : voir [docs/06-installation-raspberry.md
 
 | # | Problème observé | Démarche | Solution |
 |---|---|---|---|
-| 1 | Le **code morse** était trop rapide et trop long pour être noté | Écoute du message complet, constat : 6 chiffres à 0,12 s par point | Point à **0,25 s** et message en **3 morceaux** donnés au fil des épreuves ; le script **vérifie** que l'assemblage redonne bien le GPS |
+| 1 | Le **code morse** était trop rapide et trop long pour être noté (Abandoné) | Écoute du message complet, constat : 6 chiffres à 0,12 s par point | Point à **0,25 s** et message en **3 morceaux** donnés au fil des épreuves ; le script **vérifie** que l'assemblage redonne bien le GPS |
 | 2 | Le portail affichait « **Personne n'a décroché** » alors que les joueurs étaient au téléphone | Lecture du journal MQTT : l'appel était bien reçu mais l'écran ne savait pas que la ligne était occupée | Nouvel état **« EN LIGNE »** (`liveLieu`) |
 | 3 | Un appel **raccroché en plein milieu** laissait le portail muet | Constat : l'événement de fin n'était publié que si l'appel finissait normalement | L'extension `h` ajoutée **dans chaque contexte** du plan de numérotation |
 | 4 | Le portail **sonnait pour rien** | Les missions sonnaient dès l'ouverture d'un lieu | Elles sonnent maintenant **au clic** sur le lieu ; le code sonne dès qu'il est affiché |
