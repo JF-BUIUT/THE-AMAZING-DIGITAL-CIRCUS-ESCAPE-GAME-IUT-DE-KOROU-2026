@@ -15,8 +15,6 @@ Le **temps** est celui du chrono du jeu : il démarre au clic sur « COMMENCER L
 | 03/12 20:26 | GCCD5 | 16:24 | 0 | 2 | 16:24 |
 | 03/12 21:19 | GEII2 | 16:09 | 2 | 2 | 18:09 |
 
-Les deux premières lignes (TEST, YALI) sont des essais des concepteurs, et les deux dernières (sylvio, Team-AC) ne font pas partie du classement final : ces quatre lignes sont exclues des statistiques ci-dessous.
-
 ## 2. Analyse
 
 Sur les **6 équipes** du classement final (3 décembre) :
