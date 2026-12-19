@@ -24,7 +24,7 @@ Le premier clic des joueurs sur l'écran de démarrage débloque le son (obligat
 
 ## Déroulé et solutions (pour le maître du jeu)
 
-Le web est l'**intro** du jeu (environ 16 à 18 minutes). L'escape game commence quand l'écran affiche le 404 : le téléphone, le GPS en morse et la porte EXIT se jouent ensuite dans la salle.
+Le web est l'**intro** du jeu. L'escape game commence quand l'écran affiche le 404 : le téléphone, le GPS en morse et la porte EXIT se jouent ensuite dans la salle.
 
 | Étape | Ce que font les joueurs | Récompense |
 |---|---|---|
