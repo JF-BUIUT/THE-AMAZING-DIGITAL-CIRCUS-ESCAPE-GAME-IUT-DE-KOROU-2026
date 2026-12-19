@@ -119,11 +119,9 @@ Voir [04-retours-cobayes](../docs/04-retours-cobayes.md) : **6 équipes sur 6** 
 |---|---|
 | Portail web complet | ✅ Terminé, testé en parties réelles |
 | Téléphonie Asterisk + pont | ✅ Terminée, testée avec le vrai téléphone |
-| Voix et morse | ✅ Générés et déployés |
+| Voix | ✅ Générés et déployés |
 | Fiches imprimables | ✅ |
 | Réseau du téléphone (câble direct) | ✅ |
-| Rappel Pomni (808) et rejeu des morceaux en morse | ⚠️ Écrits et testés en simulation, pas encore testés avec un humain sur le vrai téléphone |
-| Vidéo de mise en place | ❌ À tourner |
 
 ## 7. Ce que je changerais après les tests
 
