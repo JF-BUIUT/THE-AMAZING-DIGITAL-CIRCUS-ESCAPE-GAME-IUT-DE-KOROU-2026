@@ -1,8 +1,6 @@
 # 4. Retours des testeurs (« cobayes ») et améliorations
 
-Les parties jouées les **3 et 4 décembre 2026** ont été enregistrées automatiquement par le Raspberry Pi (fichier [`resultats/equipes.csv`](../resultats/equipes.csv)). Cette page analyse ces données, puis propose les changements pour la version JPO et la version Saint-Malo.
-
-> ✏️ **À COMPLÉTER par les auteurs** : les remarques **orales ou écrites** des joueurs (ce qu'ils ont aimé, ce qui les a bloqués, les bugs vus) ne sont pas dans les fichiers du Pi. Les ajouter dans la section 3. Je n'ai volontairement rien inventé.
+Les parties jouées le **3 Décembre** ont été enregistrées automatiquement par le Raspberry Pi (fichier [`resultats/equipes.csv`](../resultats/equipes.csv)). Cette page analyse ces données, puis propose les changements pour la version JPO et la version Saint-Malo.
 
 ## 1. Résultats enregistrés
 
