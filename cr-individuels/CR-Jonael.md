@@ -133,7 +133,7 @@ Voir [04-retours-cobayes](../docs/04-retours-cobayes.md) : **6 équipes sur 6** 
 
 ## 8. Outils utilisés
 
-Pour avancer rapidement, j'ai utilisé **un assistant d'intelligence artificielle (Claude Code)** pour écrire et déboguer une grande partie du code, rédiger les messages vocaux et analyser les journaux. Je définissais les besoins (parcours des joueurs, règles du jeu, changements après chaque test), je **testais moi-même** sur le matériel, et je validais chaque évolution. ✏️ *À relire : adapter cette phrase pour qu'elle reflète exactement votre travail et la règle de votre établissement sur l'usage de l'IA.*
+Pour avancer rapidement, j'ai utilisé **un assistant d'intelligence artificielle (Claude Code)** pour écrire et déboguer une grande partie du code, rédiger les messages vocaux et analyser les journaux. Je définissais les besoins (parcours des joueurs, règles du jeu, changements après chaque test), je **testais moi-même** sur le matériel, et je validais chaque évolution.
 
 Autres outils : navigateur Chrome/Edge (portail), Node.js (scripts de génération), SSH, `mosquitto_sub/pub`, `asterisk -rx`, Audacity, GitHub.
 
