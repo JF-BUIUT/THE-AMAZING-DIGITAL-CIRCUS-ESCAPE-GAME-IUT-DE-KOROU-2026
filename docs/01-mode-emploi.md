@@ -90,5 +90,4 @@ Le chrono démarre au clic sur « COMMENCER » et s'arrête quand la porte EXIT 
 ## 7. Aides pour les joueurs
 
 - Les **indices du portail** : bouton Indice du MJ ou automatique après 2 min 30 sans progrès (3 paliers par lieu).
-- La **fiche morse** (`outils/fiche-morse/fiche-morse.pdf`), à donner quand les joueurs ont compris que les bips sont du morse.
-- La **fiche « guide de survie »** (page 2 de la fiche MJ) : tableau DTMF, aide Audacity, morse, commandes de la console.
+- La **fiche « guide de survie »** (page 2 de la fiche MJ) : tableau DTMF, aide Audacity, commandes de la console.
