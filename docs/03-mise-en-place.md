@@ -51,6 +51,5 @@ Préfixe : `cirque`. Les messages « retenus » sont conservés par le broker.
 | Les codes des lieux (9173, 1337, 2580) | `CONFIG.codes` dans `index.src.html` **et** `CODE_606`, `CODE_707`, `CODE_808` dans `extensions.conf` |
 | La durée du chrono | `?duree=45` |
 | L'adresse du broker | `?mqtt=ws://<adresse>:9001` |
-| Les coordonnées GPS en morse | `MORCEAUX` dans `generer-voix-chirp.mjs` |
 
 Après toute modification de `index.src.html`, fabriquer la page : `node build-portail.mjs` (génère `index.html` sans commentaires).
