@@ -59,6 +59,3 @@ IP fixe 10.122.7.250, broker 10.122.6.193 sur le port 1883, volume 200, luminosi
 - Le test de la mémoire externe (PSRAM) échouait au démarrage. Le jeu ne l'utilise pas, elle est désactivée dans `platformio.ini`.
 - Le M5Stack a une IP fixe pour que le réseau ne lui donne pas la même adresse que le Pi.
 - Une fois, on l'a cru en panne alors qu'il attendait la validation du code 2580 au téléphone.
-
-## Ce qui n'est pas prouvé
-La difficulté a été évaluée avec un joueur automatique dans le simulateur (parties de 2 à 20 s). Un joueur humain doit mettre plus de temps (estimation 15 à 40 s en équipe). La durée de cette épreuve n'a pas été enregistrée le 3 décembre, seulement le temps total de la partie.
