@@ -83,13 +83,13 @@ Commandes bonus : `grep`, `md5`, `whoami`, `sudo`, `rm` (coûte 1 point), `ping`
 
 **Récompense** : le **morceau 2** du message codé.
 
-## 8. Lieu 3 : la porte EXIT (808), morse → GPS → salle
+## 8. Lieu 3 : la porte EXIT (808), GPS → salle
 
 Quand les lieux 1 et 2 sont finis, la porte EXIT apparaît sur la carte. En cliquant dessus, un « numéro inconnu » appelle : Caine se moque, puis Pomni pirate la ligne et lit le **3e morceau** du message codé, sans savoir ce que c'est.
 
-**Ni Pomni ni l'écran ne disent que c'est du morse ni du GPS** : les indices du portail l'apprennent progressivement.
+**Ni Pomni ni l'écran ne disent que ce sont des coordonnées GPS** : les indices du portail l'apprennent progressivement.
 
-Les trois morceaux, mis bout à bout (dans l'ordre Kinger, Zooble, Pomni), se décodent avec la **fiche morse** (chiffres, point, tiret) :
+Les trois morceaux, mis bout à bout (dans l'ordre Kinger, Zooble, Pomni) :
 
 | Morceau | Source | Décodé |
 |---|---|---|
@@ -137,5 +137,3 @@ Plusieurs notions de sécurité sont **manipulées** par les joueurs, pas seulem
 | Journaux (logs) révélateurs | Console (`journal.log`) | Lire des tentatives de connexion échouées |
 
 **Parades expliquées dans le jeu** : un vrai service ne demande jamais votre mot de passe ; ne jamais scanner un QR code inconnu ; ne rien saisir sur une page ouverte par un QR code.
-
-✏️ *À renforcer si besoin pour la version finale : expliquer explicitement « utiliser un mot de passe long, absent des dictionnaires, et un hachage salé et lent (bcrypt, argon2) à la place du MD5 ».*
