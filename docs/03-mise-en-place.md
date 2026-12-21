@@ -10,7 +10,7 @@ Chaque énigme a **son dossier** dans [`enigmes/`](../enigmes/) avec : ce que le
 | [`04-panneau-admin-et-404`](../enigmes/04-panneau-admin-et-404/README.md) | Mot de passe admin, plantage 404 | Page web, MQTT | `index.src.html` (`Game`) |
 | [`05-kinger-dtmf`](../enigmes/05-kinger-dtmf/README.md) | Écoute des tonalités | Web Audio, Asterisk, téléphone IP | `index.src.html` (`DTMF`, `LIEUX`), `extensions.conf` |
 | [`06-zooble-console`](../enigmes/06-zooble-console/README.md) | Console de pirate | Page web, base64, MD5 | `index.src.html` (`Terminal`, `FICHIERS`) |
-| [`07-porte-exit-morse-gps`](../enigmes/07-porte-exit-morse-gps/README.md) | Morse → GPS → salle | Asterisk, synthèse vocale, fiche imprimée | `generer-voix-chirp.mjs`, `extensions.conf`, `outils/fiche-morse` |
+| [`07-porte-exit-morse-gps`](../enigmes/07-porte-exit-morse-gps/README.md) | GPS → salle | Asterisk, synthèse vocale, fiche imprimée | `generer-voix-chirp.mjs`, `extensions.conf`, `outils/fiche-morse` |
 | [`08-porte-m5stack`](../enigmes/08-porte-m5stack/README.md) | Jeu de timing | M5Stack, Wi-Fi, MQTT | `code/m5stack-exit/m5stack-exit.ino` |
 | [`09-fin-qr-code`](../enigmes/09-fin-qr-code/README.md) | QR code piégé | nginx, Pi, MQTT | `sortie.html`, `pont-cirque.sh` |
 | [`10-stm32-trames-messages`](../enigmes/10-stm32-trames-messages/README.md) | Trames / messages | STM32, USB série, MQTT | `code/stm32/`, `code/pi/stm32_mqtt_bridge.py` |
