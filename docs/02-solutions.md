@@ -13,7 +13,7 @@
 | 5 | Appel du 404 | Téléphone | Composer le **404** → la carte s'ouvre |
 | 6 | Lieu 1, Kinger (606) | Téléphone + portail | Code **9173** |
 | 7 | Lieu 2, Zooble (707) | Console du portail | Code **1337** |
-| 8 | Lieu 3, Pomni (808) | Téléphone + morse + salle | Morse → GPS → salle → code **2580** |
+| 8 | Lieu 3, Pomni (808) | Téléphone + salle | GPS → salle → code **2580** |
 | 9 | Porte EXIT | M5Stack | Attraper la porte **3 fois** |
 | 10 | Fin | QR code | Ne pas se faire piéger : message de prévention |
 | 11 | Trames / messages | STM32 | Décoder la trame (base64 puis hexadécimal) → `ACK=n` → appuyer n fois sur le bouton |
