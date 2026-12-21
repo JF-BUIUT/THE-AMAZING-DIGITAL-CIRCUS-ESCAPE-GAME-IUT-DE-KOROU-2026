@@ -32,6 +32,3 @@ Dans [`extensions.conf`](../../code/telephone/asterisk/extensions.conf), context
 1. Choisir la salle, relever ses **coordonnées GPS** (latitude, longitude, 6 décimales).
 2. Changer le code : `CONFIG.codes[808]` (portail) et `CODE_808` (dialplan), puis l'afficher dans la salle.
 3. Mettre à jour l'indice 4 et les fiches (MJ).
-
-## Piste cyber
-Encodage d'une information sans la protéger : n'importe qui qui l'entend peut la décoder. Les coordonnées GPS sont une donnée sensible (géolocalisation).
