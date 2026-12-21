@@ -13,7 +13,7 @@ Ce document s'adresse au **maître du jeu (MJ)** : la personne qui prépare la s
 | M5Stack (Core) | Porte EXIT ; Wi-Fi 2,4 GHz sur le même réseau que le Pi |
 | Boîte STM32 (reliée en USB au Pi) | Épreuve des trames / messages (voir CR de Yali) |
 | Smartphone avec internet | Pour scanner le QR code de fin (le rickroll est sur YouTube) |
-| Fiches imprimées | `outils/fiche-mj/`, `outils/fiche-morse/`, `outils/flyer/` |
+| Fiche imprimée | `outils/fiche-mj/` |
 | Une salle avec un code à 4 chiffres affiché (**2580**) | La salle correspond aux coordonnées GPS décodées par les joueurs |
 
 ## 2. Préparation (avant l'arrivée des joueurs)
